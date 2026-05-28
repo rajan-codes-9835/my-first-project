@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <title>Dashboard</title>
+
+  <!-- TAILWIND -->
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- CSS -->
+
+  <link rel="stylesheet" href="style.css">
+
+  <!-- ICONS -->
+
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+
+</head>
+
+<body
+  class="bg-[#0f172a] min-h-screen text-white overflow-hidden"
+>
+
+  <!-- BACKGROUND BLUR -->
+
+  <div class="absolute w-72 h-72 bg-purple-500 rounded-full blur-[120px] top-10 left-10 opacity-40"></div>
+
+  <div class="absolute w-72 h-72 bg-blue-500 rounded-full blur-[120px] bottom-10 right-10 opacity-40"></div>
+
+  <!-- MAIN -->
+
+  <div class="flex relative z-10">
+
+    <!-- SIDEBAR -->
+
+    <div
+      class="w-[260px] h-screen glass-card p-8"
+    >
+
+      <!-- LOGO -->
+
+      <h1
+        class="text-3xl font-bold mb-12"
+      >
+        Portfolio Studio
+      </h1>
+
+      <!-- MENU -->
+
+      <div class="space-y-5">
+
+        <button
+          class="sidebar-btn"
+        >
+          <i class="fa-solid fa-house"></i>
+
+          Dashboard
+        </button>
+
+        <button
+          class="sidebar-btn"
+        >
+          <i class="fa-solid fa-user"></i>
+
+          About
+        </button>
+
+        <button
+          class="sidebar-btn"
+        >
+          <i class="fa-solid fa-code"></i>
+
+          Skills
+        </button>
+
+        <button
+          class="sidebar-btn"
+        >
+          <i class="fa-solid fa-diagram-project"></i>
+
+          Projects
+        </button>
+
+        <button
+          class="sidebar-btn"
+        >
+          <i class="fa-solid fa-graduation-cap"></i>
+
+          Education
+        </button>
+
+      </div>
+
+      <!-- LOGOUT -->
+
+      <button
+        onclick="logout()"
+        class="premium-btn mt-16"
+      >
+        Logout
+      </button>
+
+    </div>
+
+    <!-- CONTENT -->
+
+    <div class="flex-1 p-10">
+
+      <!-- TOP -->
+
+      <div
+        class="flex justify-between items-center mb-10"
+      >
+
+        <div>
+
+          <h1
+            class="text-5xl font-bold mb-2"
+          >
+            Dashboard
+          </h1>
+
+          <p class="text-gray-300">
+            Build your portfolio professionally
+          </p>
+
+        </div>
+
+        <!-- USER -->
+
+        <div
+          class="glass-card px-6 py-4 rounded-2xl"
+        >
+
+          <h2
+            id="userName"
+            class="font-semibold"
+          >
+            Welcome 😎
+          </h2>
+
+        </div>
+
+      </div>
+
+      <!-- CARDS -->
+
+      <div
+        class="grid md:grid-cols-3 gap-8"
+      >
+
+        <!-- CARD -->
+
+        <div
+          class="glass-card p-8 rounded-3xl hover:scale-105 transition-all"
+        >
+
+          <i
+            class="fa-solid fa-file text-5xl text-purple-400 mb-6"
+          ></i>
+
+          <h2
+            class="text-2xl font-bold mb-3"
+          >
+            Portfolio Builder
+          </h2>
+
+          <p
+            class="text-gray-300 mb-6"
+          >
+            Create modern portfolio websites instantly.
+          </p>
+
+          <a
+            href="index.html"
+            class="premium-btn text-center block"
+          >
+            Open Builder
+          </a>
+
+        </div>
+
+        <!-- CARD -->
+
+        <div
+          class="glass-card p-8 rounded-3xl hover:scale-105 transition-all"
+        >
+
+          <i
+            class="fa-solid fa-layer-group text-5xl text-blue-400 mb-6"
+          ></i>
+
+          <h2
+            class="text-2xl font-bold mb-3"
+          >
+            Templates
+          </h2>
+
+          <p
+            class="text-gray-300 mb-6"
+          >
+            Explore premium portfolio templates.
+          </p>
+
+          <button
+            class="premium-btn"
+          >
+            Explore
+          </button>
+
+        </div>
+
+        <!-- CARD -->
+
+        <div
+          class="glass-card p-8 rounded-3xl hover:scale-105 transition-all"
+        >
+
+          <i
+            class="fa-solid fa-download text-5xl text-pink-400 mb-6"
+          ></i>
+
+          <h2
+            class="text-2xl font-bold mb-3"
+          >
+            Export CV
+          </h2>
+
+          <p
+            class="text-gray-300 mb-6"
+          >
+            Download resumes and portfolios easily.
+          </p>
+
+          <button
+            class="premium-btn"
+          >
+            Download
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- JS -->
+
+  <script src="auth.js"></script>
+
+  <script>
+
+    checkLogin();
+
+    const savedUser =
+      JSON.parse(
+        localStorage.getItem(
+          "portfolioUser"
+        )
+      );
+
+    if (savedUser) {
+
+      document.getElementById(
+        "userName"
+      ).innerText =
+        `Welcome, ${savedUser.name} 😎`;
+
+    }
+
+  </script>
+
+</body>
+
+</html>

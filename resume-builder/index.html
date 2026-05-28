@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Portfolio Builder</title>
+
+    <!-- TAILWIND -->
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- CSS -->
+
+    <link rel="stylesheet" href="style.css">
+
+    <!-- ICONS -->
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+    <!-- HTML2PDF -->
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body class="bg-[#0f172a] min-h-screen text-white overflow-hidden">
+
+    <!-- BACKGROUND -->
+
+    <div class="absolute w-72 h-72 bg-purple-500 rounded-full blur-[120px] top-10 left-10 opacity-40"></div>
+
+    <div class="absolute w-72 h-72 bg-blue-500 rounded-full blur-[120px] bottom-10 right-10 opacity-40"></div>
+
+    <!-- MAIN -->
+
+    <div class="flex relative z-10 h-screen overflow-hidden">
+
+        <!-- SIDEBAR -->
+
+        <div class="w-[260px] h-screen glass-card p-8">
+
+            <h1 class="text-3xl font-bold mb-12">
+                Portfolio Studio
+            </h1>
+
+            <!-- MENU -->
+
+            <div class="space-y-5">
+
+                <button class="sidebar-btn">
+                    <i class="fa-solid fa-user"></i>
+                    About
+                </button>
+
+                <button class="sidebar-btn">
+                    <i class="fa-solid fa-code"></i>
+                    Skills
+                </button>
+
+                <button class="sidebar-btn">
+                    <i class="fa-solid fa-diagram-project"></i>
+                    Projects
+                </button>
+
+                <button class="sidebar-btn">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                    Education
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- FORM SECTION -->
+
+        <div class="w-[420px] flex-shrink-0 h-screen overflow-y-scroll p-8">
+
+            <div class="glass-card p-8 rounded-3xl">
+
+                <h2 class="text-3xl font-bold mb-8">
+                    Edit Portfolio
+                </h2>
+
+                <!-- IMAGE -->
+
+                <div class="mb-6">
+
+                    <label class="block mb-2 text-gray-300">
+                        Profile Image
+                    </label>
+
+                    <input type="file" id="imageInput" class="premium-input" />
+
+                </div>
+
+                <!-- NAME -->
+
+                <div class="mb-6">
+
+                    <label class="block mb-2 text-gray-300">
+                        Full Name
+                    </label>
+
+                    <input type="text" id="nameInput" placeholder="Enter your name" class="premium-input" />
+
+                </div>
+
+                <!-- ROLE -->
+
+                <div class="mb-6">
+
+                    <label class="block mb-2 text-gray-300">
+                        Role
+                    </label>
+
+                    <input type="text" id="roleInput" placeholder="Frontend Developer" class="premium-input" />
+
+                </div>
+
+                <!-- ABOUT -->
+
+                <div class="mb-6">
+
+                    <label class="block mb-2 text-gray-300">
+                        About
+                    </label>
+
+                    <textarea id="aboutInput" rows="5" placeholder="Write about yourself..."
+                        class="premium-input"></textarea>
+
+                </div>
+                <!-- SKILLS -->
+
+                <div class="mb-6">
+
+                    <label class="block mb-3 text-gray-300">
+                        Skills
+                    </label>
+
+                    <div class="flex gap-3">
+
+                        <input type="text" id="skillInput" placeholder="Add skill" class="premium-input" />
+
+                        <button id="addSkillBtn" type="button"
+                            class="px-5 rounded-2xl bg-purple-600 hover:bg-purple-700 transition">
+                            Add
+                        </button>
+
+                    </div>
+
+                </div>
+                <!-- BUTTONS -->
+
+                <div class="flex gap-4">
+
+                    <button class="premium-btn">
+                        Save Portfolio
+                    </button>
+
+                    <button id="downloadBtn" type="button" class="premium-btn">
+                        Download PDF
+                    </button>
+
+                </div>
+                </div>
+                </div>
+
+                <!-- PREVIEW -->
+
+                <div class="flex-1 overflow-y-auto h-screen p-12">
+
+                   <div id="portfolioPreview" class="glass-card p-10 rounded-3xl w-full min-h-screen">
+
+                        <!-- IMAGE -->
+
+                        <img id="previewImage" src="https://via.placeholder.com/150"
+                            class="w-36 h-36 rounded-full object-cover border-4 border-purple-500 mx-auto" />
+
+                        <!-- NAME -->
+
+                        <h1 id="previewName" class="text-5xl font-bold text-center mt-6">
+                            Your Name
+                        </h1>
+
+                        <!-- ROLE -->
+
+                        <p id="previewRole" class="text-center text-purple-400 text-xl mt-3">
+                            Frontend Developer
+                        </p>
+                        <!-- PROJECTS INPUT -->
+
+                        <div class="mb-8 mt-10">
+
+                            <h2 class="text-2xl font-bold mb-5">
+                                Projects
+                            </h2>
+                            <!-- EXPERIENCE INPUT -->
+
+                            <div class="mb-8 mt-10">
+
+                                <h2 class="text-2xl font-bold mb-5">
+                                    Experience
+                                </h2>
+                                <!-- EDUCATION INPUT -->
+
+                                <div class="mb-8 mt-10">
+
+                                    <h2 class="text-2xl font-bold mb-5">
+                                        Education
+                                    </h2>
+                                    <!-- CONTACT INPUT -->
+
+                                    <div class="mb-8 mt-10">
+
+                                        <h2 class="text-2xl font-bold mb-5">
+                                            Contact
+                                        </h2>
+
+                                        <!-- EMAIL -->
+
+                                        <input type="email" id="contactEmail" placeholder="Email Address"
+                                            class="premium-input mb-4" />
+
+                                        <!-- PHONE -->
+
+                                        <input type="text" id="contactPhone" placeholder="Phone Number"
+                                            class="premium-input mb-4" />
+
+                                        <!-- GITHUB -->
+
+                                        <input type="text" id="contactGithub" placeholder="GitHub Username"
+                                            class="premium-input mb-4" />
+
+                                        <!-- LINKEDIN -->
+
+                                        <input type="text" id="contactLinkedin" placeholder="LinkedIn Username"
+                                            class="premium-input mb-4" />
+
+                                        <!-- BUTTON -->
+
+                                        <button id="saveContactBtn" type="button" class="premium-btn">
+                                            Save Contact
+                                        </button>
+
+                                    </div>
+                                    <!-- DEGREE -->
+
+                                    <input type="text" id="eduDegree" placeholder="Degree / Course"
+                                        class="premium-input mb-4" />
+
+                                    <!-- COLLEGE -->
+
+                                    <input type="text" id="eduCollege" placeholder="College / University"
+                                        class="premium-input mb-4" />
+
+                                    <!-- YEAR -->
+
+                                    <input type="text" id="eduYear" placeholder="Year" class="premium-input mb-4" />
+
+                                    <!-- BUTTON -->
+
+                                    <button id="addEduBtn" type="button" class="premium-btn">
+                                        Add Education
+                                    </button>
+
+                                </div>
+                                <!-- ROLE -->
+
+                                <input type="text" id="expRole" placeholder="Role / Position"
+                                    class="premium-input mb-4" />
+
+                                <!-- COMPANY -->
+
+                                <input type="text" id="expCompany" placeholder="Company / Organization"
+                                    class="premium-input mb-4" />
+
+                                <!-- DURATION -->
+
+                                <input type="text" id="expDuration" placeholder="Duration" class="premium-input mb-4" />
+
+                                <!-- BUTTON -->
+
+                                <button id="addExpBtn" type="button" class="premium-btn">
+                                    Add Experience
+                                </button>
+
+                            </div>
+                            <!-- PROJECT TITLE -->
+
+                            <input type="text" id="projectTitle" placeholder="Project Title"
+                                class="premium-input mb-4" />
+
+                            <!-- PROJECT DESC -->
+
+                            <textarea id="projectDesc" rows="4" placeholder="Project Description"
+                                class="premium-input"></textarea>
+
+                            <!-- BUTTON -->
+
+                            <button id="addProjectBtn" type="button" class="premium-btn mt-5">
+                                Add Project
+                            </button>
+
+                        </div>
+                        <!-- SKILLS -->
+
+                        <div class="mt-12">
+
+                            <h2 class="text-3xl font-bold mb-6">
+                                Skills
+                            </h2>
+
+                            <div id="skillsPreview" class="flex flex-wrap gap-4">
+
+                            </div>
+
+                        </div>
+                        <!-- PROJECTS PREVIEW -->
+
+                        <div class="mt-14">
+
+                            <h2 class="text-3xl font-bold mb-6">
+                                Projects
+                            </h2>
+
+                            <div id="projectsPreview" class="grid md:grid-cols-2 gap-6">
+
+                            </div>
+
+                        </div>
+                        <!-- EXPERIENCE PREVIEW -->
+
+                        <div class="mt-14">
+
+                            <h2 class="text-3xl font-bold mb-6">
+                                Experience
+                            </h2>
+
+                            <div id="experiencePreview" class="space-y-6">
+
+                            </div>
+
+                        </div>
+                        <!-- EDUCATION PREVIEW -->
+
+                        <div class="mt-14">
+
+                            <h2 class="text-3xl font-bold mb-6">
+                                Education
+                            </h2>
+
+                            <div id="educationPreview" class="space-y-6">
+
+                            </div>
+
+                        </div>
+                        <!-- CONTACT PREVIEW -->
+
+                        <div class="mt-14">
+
+                            <h2 class="text-3xl font-bold mb-6">
+                                Contact
+                            </h2>
+
+                            <div id="contactPreview"
+                                class="glass-card p-6 rounded-3xl border border-white/10 space-y-4">
+
+                                <p id="previewEmail">
+                                    Email
+                                </p>
+
+                                <p id="previewPhone">
+                                    Phone
+                                </p>
+
+                                <p id="previewGithub">
+                                    GitHub
+                                </p>
+
+                                <p id="previewLinkedin">
+                                    LinkedIn
+                                </p>
+
+                            </div>
+
+                        </div>
+                        <!-- ABOUT -->
+
+                        <div class="mt-12">
+
+                            <h2 class="text-3xl font-bold mb-4">
+                                About Me
+                            </h2>
+
+                            <p id="previewAbout" class="text-gray-300 leading-8">
+                                Your portfolio preview will appear here.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- JS -->
+
+            <script src="auth.js"></script>
+
+            <script>
+
+                checkLogin();
+
+            </script>
+
+            <script src="app.js"></script>
+
+</body>
+
+</html>

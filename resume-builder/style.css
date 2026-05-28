@@ -1,0 +1,196 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* BODY */
+
+body {
+  font-family: Arial, sans-serif;
+}
+
+/* GLASS CARD */
+
+.glass-card {
+
+  background: rgba(255, 255, 255, 0.08);
+
+  backdrop-filter: blur(18px);
+
+  -webkit-backdrop-filter: blur(18px);
+
+  border: 1px solid rgba(255,255,255,0.1);
+
+  box-shadow:
+    0 8px 32px rgba(0,0,0,0.3);
+
+}
+
+/* INPUT */
+
+.premium-input {
+
+  width: 100%;
+
+  padding:
+    14px 14px 14px 45px;
+
+  border-radius: 14px;
+
+  border:
+    1px solid rgba(255,255,255,0.1);
+
+  background:
+    rgba(255,255,255,0.05);
+
+  color: white;
+
+  outline: none;
+
+  transition: 0.3s;
+
+}
+
+/* INPUT FOCUS */
+
+.premium-input:focus {
+
+  border-color: #8b5cf6;
+
+  box-shadow:
+    0 0 10px #8b5cf6;
+
+}
+
+/* BUTTON */
+
+.premium-btn {
+
+  width: 100%;
+
+  padding: 15px;
+
+  border: none;
+
+  border-radius: 14px;
+
+  background:
+    linear-gradient(
+      135deg,
+      #7c3aed,
+      #2563eb
+    );
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+
+}
+
+/* BUTTON HOVER */
+
+.premium-btn:hover {
+
+  transform: scale(1.03);
+
+  opacity: 0.9;
+
+}
+.sidebar-btn{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:14px 18px;
+  border-radius:16px;
+  background:rgba(255,255,255,0.05);
+  transition:0.3s;
+}
+
+.sidebar-btn:hover{
+  background:rgba(139,92,246,0.25);
+  transform:translateX(5px);
+}
+.premium-input{
+  width:100%;
+  padding:16px;
+  border-radius:16px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.1);
+  color:white;
+  outline:none;
+}
+
+.premium-input:focus{
+  border:1px solid #8b5cf6;
+  box-shadow:0 0 15px rgba(139,92,246,0.4);
+}
+.premium-btn{
+  width:100%;
+  padding:16px;
+  border:none;
+  border-radius:16px;
+  background:linear-gradient(
+    to right,
+    #7c3aed,
+    #2563eb
+  );
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.premium-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 10px 30px rgba(124,58,237,0.5);
+}
+::-webkit-scrollbar{
+  width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+  background:#7c3aed;
+  border-radius:20px;
+}
+/* CARD HOVER */
+
+.glass-card:hover {
+
+  transform:
+    translateY(-5px);
+
+  transition: 0.3s;
+
+}
+
+/* SMOOTH SCROLL */
+
+html {
+
+  scroll-behavior: smooth;
+
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar {
+
+  width: 8px;
+
+}
+
+::-webkit-scrollbar-thumb {
+
+  background: #8b5cf6;
+
+  border-radius: 20px;
+
+}
